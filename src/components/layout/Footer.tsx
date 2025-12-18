@@ -8,6 +8,7 @@ const quickLinks = [
   { name: "Fee Structure", path: "/fee-structure" },
   { name: "Scholarships", path: "/scholarships" },
   { name: "Placements", path: "/placements" },
+  { name: "Sitemap", path: "/sitemap.xml" },
 ];
 
 const programs = [
@@ -101,12 +102,23 @@ export function Footer() {
             <ul className="space-y-3">
               {quickLinks.map((link) => (
                 <li key={link.path}>
-                  <Link
-                    to={link.path}
-                    className="text-white/80 hover:text-primary transition-colors text-sm"
-                  >
-                    {link.name}
-                  </Link>
+                  {link.path === "/sitemap.xml" ? (
+                    <a
+                      href={link.path}
+                      className="text-white/80 hover:text-primary transition-colors text-sm"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {link.name}
+                    </a>
+                  ) : (
+                    <Link
+                      to={link.path}
+                      className="text-white/80 hover:text-primary transition-colors text-sm"
+                    >
+                      {link.name}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>
